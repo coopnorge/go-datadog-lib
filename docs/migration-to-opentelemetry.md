@@ -47,6 +47,8 @@ Create the shutdown context with `signals.HandleSignals` from
 
 ### Environment variable mapping
 
+<!-- markdownlint-disable MD013 -->
+
 | `go-datadog-lib`            | `go-telemetry-lib`                                          |
 | --------------------------- | ----------------------------------------------------------- |
 | `DD_SERVICE`                | `OTEL_SERVICE_NAME`                                         |
@@ -56,6 +58,8 @@ Create the shutdown context with `signals.HandleSignals` from
 | `DD_DOGSTATSD_URL`          | `OTEL_EXPORTER_OTLP_ENDPOINT` (metrics use OTLP too)        |
 | `DD_DISABLE`                | `OTEL_SDK_DISABLED`                                         |
 | `DD_ENABLE_EXTRA_PROFILING` | No replacement                                              |
+
+<!-- markdownlint-enable MD013 -->
 
 `go-telemetry-lib` also reads these optional variables:
 
@@ -124,6 +128,8 @@ Notes:
 
 ### Option mapping
 
+<!-- markdownlint-disable MD013 -->
+
 | `go-datadog-lib` option    | OpenTelemetry                                          |
 | -------------------------- | ------------------------------------------------------ |
 | gRPC `WithServiceName`     | Not needed, the name comes from `OTEL_SERVICE_NAME`    |
@@ -135,6 +141,8 @@ Notes:
 | HTTP `WithCustomTag`       | `otelhttp.WithSpanOptions(trace.WithAttributes(...))`  |
 | Metrics `WithTags("k:v")`  | `metric.WithAttributes(attribute.String("k", "v"))`    |
 | Metrics `WithSampleRate`   | Not applicable                                         |
+
+<!-- markdownlint-enable MD013 -->
 
 One `otelgrpc` stats handler covers both `Unary` and stream calls. It runs
 outside any interceptors you also use.
@@ -498,12 +506,16 @@ and the span name becomes `resource_name`, so spans of the same kind from
 different parts of the code now share one metric. Filter on `resource_name` to
 tell them apart.
 
+<!-- markdownlint-disable MD013 -->
+
 | Span                            | `dd-trace-go`                  | OpenTelemetry               |
 | ------------------------------- | ------------------------------ | --------------------------- |
 | HTTP server                     | `trace.http.request`           | `trace.http.server.request` |
 | gRPC server                     | `trace.grpc.server`            | `trace.server.request`      |
 | Pub/Sub receive (consumer span) | `trace.pubsub.process.message` | `trace.Consumer`            |
 | Manual span (internal span)     | `trace.<your operation name>`  | `trace.Internal`            |
+
+<!-- markdownlint-enable MD013 -->
 
 The `.hits` and `.errors` variants remain, and tags such as `env` and `service`
 stay the same. Other span types, such as clients and database spans, also get

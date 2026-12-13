@@ -19,7 +19,7 @@ require (
 	github.com/DataDog/dd-trace-go/v2 v2.12.0
 	github.com/coopnorge/go-logger v0.15.10
 	github.com/coopnorge/mage v0.48.0
-	github.com/go-sql-driver/mysql v1.10.2
+	github.com/go-sql-driver/mysql v1.11.0
 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4
 	github.com/iancoleman/strcase v0.3.0
 	github.com/labstack/echo/v4 v4.16.5
